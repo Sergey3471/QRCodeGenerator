@@ -1,0 +1,34 @@
+﻿<Window x:Class="QRCodeGenerator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="QR Code Generator" Height="300" Width="550">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Выбор Excel-файла -->
+        <TextBlock Text="Excel-файл с контактами:" Margin="0,0,0,5"/>
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0,0,0,10">
+            <TextBox x:Name="ExcelPathTextBox" Width="350" IsReadOnly="True" Margin="0,0,10,0"/>
+            <Button Content="Выбрать файл..." Click="ChooseExcelButton_Click" Width="120"/>
+        </StackPanel>
+
+        <!-- Папка для сохранения -->
+        <TextBlock Text="Папка для сохранения QR-кодов:" Grid.Row="2" Margin="0,0,0,5"/>
+        <StackPanel Orientation="Horizontal" Grid.Row="3" Margin="0,0,0,10">
+            <TextBox x:Name="SavePathTextBox" Width="350" IsReadOnly="True" Margin="0,0,10,0"/>
+            <Button Content="Выбрать папку..." Click="ChooseFolderButton_Click" Width="120"/>
+        </StackPanel>
+
+        <!-- Кнопка генерации -->
+        <Button Content="Сгенерировать QR-коды"
+                Grid.Row="3"
+                HorizontalAlignment="Center"
+                Padding="10"
+                Click="GenerateButton_Click" Margin="0,60,0,-60"/>
+    </Grid>
+</Window>
